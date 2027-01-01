@@ -23,12 +23,6 @@ sudo dnf install -y papirus-icon-theme
 sudo dnf copr enable scottames/ghostty -y
 sudo dnf install ghostty -y
 
-# dotfiles
-echo "Applying additional dotfiles"
-pushd $HOME/.dotfiles
-stow alacritty ghostty
-popd
-
 # VS Code
 if ! command -v code -v 2>&1 >/dev/null; then
     echo "Installing VS Code"

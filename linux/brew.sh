@@ -1,10 +1,10 @@
 #!/bin/bash
 set -eu
 
-if [ ! -d "/home/linuxbrew/.linuxbrew" ]; then
+if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
     echo "Installing brew"
-    NONINTERACTIVE=1 /bin/bash -c "sudo $(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
-    brew install mise starship tpack
+    installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+    NONINTERACTIVE=1 /bin/bash -c "$installer"
 fi
+
+/home/linuxbrew/.linuxbrew/bin/brew install chezmoi mise starship tpack

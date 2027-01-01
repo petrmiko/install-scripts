@@ -3,16 +3,17 @@
 set -eu
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 
+# DNF5 reads drop-ins first, so explicit settings in /etc/dnf/dnf.conf still win.
+sudo install -Dm644 "$SCRIPT_DIR/dnf.conf" /etc/dnf/libdnf5.conf.d/99-petrmiko.conf
 sudo dnf update -y --no-best
 
 # build utils and dependencies
 sudo dnf install -y @c-development openssl-devel \
     ncurses procps-ng curl file \
-    glibc-langpack-cs
+    glibc-langpack-cs git git-delta zsh
 
 # console utils
-sudo dnf install --skip-unavailable -y stow \
-    git tig \
+sudo dnf install --skip-unavailable -y tig \
     atuin eza \
     fd-find fzf ripgrep tmux zoxide \
     fastfetch \
@@ -22,7 +23,6 @@ sudo dnf install --skip-unavailable -y stow \
     newt \
     postgresql \
     tealdeer \
-    zsh \
     zsh-syntax-highlighting
 
 # enable RPM Fusion
@@ -30,33 +30,10 @@ sudo dnf install -y \
     https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
     https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-# fetch tools outside of fedora repos via Brew
-sh $SCRIPT_DIR/../brew.sh
+# Use the same Homebrew tools as Debian.
+sh "$SCRIPT_DIR/../brew.sh"
 
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
-fi
-
-# dotfiles
-echo "Applying dotfiles"
-if [ -d "$HOME/.dotfiles" ]; then
-    pushd $HOME/.dotfiles
-    git pull --rebase
-else
-    git clone https://github.com/petrmiko/dotfiles.git $HOME/.dotfiles
-    rm $HOME/.zprofile $HOME/.zshrc || true
-    pushd $HOME/.dotfiles
-fi
-stow zsh \
-    git \
-    fastfetch \
-    mise \
-    starship \
-    tmux
-
-sudo rm /etc/dnf/dnf.conf
-sudo stow -t / dnf
-popd
+bash "$SCRIPT_DIR/../../dotfiles.sh"
 
 # tmux plugins
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then

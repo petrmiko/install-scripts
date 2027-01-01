@@ -7,6 +7,8 @@ brew "bat"
 brew "bash"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Manage dotfiles across machines
+brew "chezmoi"
 # Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
 # Modern, maintained replacement for ls
@@ -19,6 +21,8 @@ brew "fd"
 brew "fzf"
 # Distributed revision control system
 brew "git"
+# Syntax-highlighting pager for Git diffs
+brew "git-delta"
 # Improved top (interactive process viewer)
 brew "htop"
 # Lightweight and flexible command-line JSON processor
@@ -43,8 +47,6 @@ brew "smartmontools"
 brew "sshs"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Organize software neatly under a single directory tree (e.g. /usr/local)
-brew "stow"
 # Very fast implementation of tldr in Rust
 brew "tealdeer"
 # Text interface for Git repositories

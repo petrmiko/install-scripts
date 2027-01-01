@@ -1,38 +1,18 @@
 #!/bin/bash
 
 set -eu
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# will do "xcode-select --install" during its install
-if [ ! -d "/opt/homebrew" ]; then
-    echo "Installing brew"
-    /bin/bash -c "sudo NONINTERACTIVE=1 $(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+if ! command -v brew >/dev/null 2>&1; then
+    if [ ! -x /opt/homebrew/bin/brew ] && [ ! -x /usr/local/bin/brew ]; then
+        echo "Installing brew"
+        installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+        /bin/bash -c "$installer"
+    fi
+    export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 fi
 
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    echo "Installing Oh-My-ZSH"
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-fi
-
-# install stow and apply dotfiles
-echo "Installing stow and applying dotfiles"
-brew install stow
-if [ -d "$HOME/.dotfiles" ]; then
-    pushd $HOME/.dotfiles
-    git pull --rebase
-    popd
-else
-    git clone https://github.com/petrmiko/dotfiles.git $HOME/.dotfiles
-    rm $HOME/.zprofile $HOME/.zshrc || true
-    pushd $HOME/.dotfiles
-    stow alacritty fastfetch ghostty git starship tmux zsh
-    popd
-fi
-
-# install remaining dependencies
-echo "Installing remaining brew dependencies"
-curl -O https://raw.githubusercontent.com/petrmiko/install-scripts/main/macos/Brewfile
-brew bundle install || true
-rm Brewfile
+brew bundle install --file="$SCRIPT_DIR/Brewfile"
+bash "$SCRIPT_DIR/../dotfiles.sh"
 
 echo "Done. Open a new terminal to see the changes."

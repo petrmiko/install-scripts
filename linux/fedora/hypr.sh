@@ -20,9 +20,3 @@ sudo dnf install -y dolphin
 
 # for GTK dark theme
 sudo dnf install -y adw-gtk3-theme
-
-# dotfiles
-echo "Applying additional dotfiles"
-pushd $HOME/.dotfiles
-stow hypr || true # once hypr takes over we cannot restow
-popd
