@@ -2,8 +2,7 @@
 
 set -eu
 
-sudo pacman -S --noconfirm stow \
-    bat htop eza zoxide tealdeer \
+sudo pacman -S --noconfirm bat htop eza zoxide tealdeer \
     mise \
     nvtop s-tui \
     podman rustup tig tmux \

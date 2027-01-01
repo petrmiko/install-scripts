@@ -20,7 +20,7 @@ sudo dnf install --skip-unavailable -y tig \
     duf \
     btop htop \
     bat nano neovim micro jq \
-    newt \
+    newt python3-newt \
     postgresql \
     tealdeer \
     zsh-syntax-highlighting
@@ -34,6 +34,10 @@ sudo dnf install -y \
 sh "$SCRIPT_DIR/../brew.sh"
 
 bash "$SCRIPT_DIR/../../dotfiles.sh"
+
+if ! /home/linuxbrew/.linuxbrew/bin/mise --cd "$HOME" install; then
+    echo "Warning: mise tool setup failed; continuing Fedora installation" >&2
+fi
 
 # tmux plugins
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then

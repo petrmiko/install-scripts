@@ -22,7 +22,11 @@ bash linux/fedora/install-kde.sh
 
 For branch testing, add `--branch chezmoi` to `git clone` and set `export DOTFILES_BRANCH=chezmoi` before running the installer. Both repos otherwise default to `main`. To reapply, run `git pull --ff-only` in the installer checkout and rerun the same command. Fedora installs DNF5 defaults in `/etc/dnf/libdnf5.conf.d/99-petrmiko.conf`; existing `/etc/dnf/dnf.conf` settings take precedence.
 
+Fedora runs `mise install` after applying the dotfiles to install the tools declared there. If mise fails, the installer warns and continues. Once your Stow links are migrated, you can remove the old RPM with `sudo dnf remove stow`.
+
 Fedora desktop installs use the latest [OpenLogi RPM](https://github.com/AprilNEA/OpenLogi/releases/latest) on x86_64 and aarch64. If you already have Solaar, run `sudo dnf remove solaar` after confirming OpenLogi works for your device.
+
+The GNOME and KDE installers show one Flatpak checklist with GNOME, Shared apps, and Discord sections. GNOME apps are preselected only in the GNOME installer. In the Discord section, both clients are unchecked on x86_64. On ARM64, Vesktop is preselected and Discord is visible but disabled. Use Space to toggle apps or Cancel to skip Flatpaks. Non-interactive runs install no Flatpaks.
 
 ### Debian nodes using Homebrew
 
