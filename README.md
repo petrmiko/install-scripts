@@ -22,6 +22,8 @@ bash linux/fedora/install-kde.sh
 
 For branch testing, add `--branch chezmoi` to `git clone` and set `export DOTFILES_BRANCH=chezmoi` before running the installer. Both repos otherwise default to `main`. To reapply, run `git pull --ff-only` in the installer checkout and rerun the same command. Fedora installs DNF5 defaults in `/etc/dnf/libdnf5.conf.d/99-petrmiko.conf`; existing `/etc/dnf/dnf.conf` settings take precedence.
 
+Fedora desktop installs use the latest [OpenLogi RPM](https://github.com/AprilNEA/OpenLogi/releases/latest) on x86_64 and aarch64. If you already have Solaar, run `sudo dnf remove solaar` after confirming OpenLogi works for your device.
+
 ### Debian nodes using Homebrew
 
 With Git, curl, Zsh and the [Homebrew prerequisites](https://docs.brew.sh/Homebrew-on-Linux#requirements) installed, run these from the installer checkout instead of a Fedora entry point:
@@ -31,7 +33,7 @@ bash linux/brew.sh
 bash dotfiles.sh
 ```
 
-The first command installs Homebrew if missing, then installs chezmoi, mise, Starship and tpack, just as on Fedora. The second applies the dotfiles and installs Oh My Zsh if missing. Skip these steps on hosts that should not use Homebrew. For branch testing, set `DOTFILES_BRANCH=chezmoi` as above.
+The first command installs Homebrew if missing, then installs Atuin, chezmoi, git-delta, mise, Starship and tpack, just as on Fedora. The second applies the dotfiles and installs Oh My Zsh if missing. Skip these steps on hosts that should not use Homebrew. For branch testing, set `DOTFILES_BRANCH=chezmoi` as above.
 
 ## Native Windows
 

@@ -10,11 +10,11 @@ sudo dnf update -y --no-best
 # build utils and dependencies
 sudo dnf install -y @c-development openssl-devel \
     ncurses procps-ng curl file \
-    glibc-langpack-cs git git-delta zsh
+    glibc-langpack-cs git zsh
 
 # console utils
 sudo dnf install --skip-unavailable -y tig \
-    atuin eza \
+    eza \
     fd-find fzf ripgrep tmux zoxide \
     fastfetch \
     duf \

@@ -7,4 +7,4 @@ if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
     NONINTERACTIVE=1 /bin/bash -c "$installer"
 fi
 
-/home/linuxbrew/.linuxbrew/bin/brew install chezmoi mise starship tpack
+/home/linuxbrew/.linuxbrew/bin/brew install atuin chezmoi git-delta mise starship tpack

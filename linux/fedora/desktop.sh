@@ -11,7 +11,29 @@ sh $SCRIPT_DIR/base.sh
 sh $SCRIPT_DIR/../fonts.sh
 
 # gui DNF apps
-sudo dnf install -y alacritty firefox solaar
+sudo dnf install -y alacritty firefox
+
+# OpenLogi publishes Fedora RPMs under its latest GitHub release.
+case "$(uname -m)" in
+    x86_64) openlogi_arch=amd64 ;;
+    aarch64) openlogi_arch=arm64 ;;
+    *) openlogi_arch= ;;
+esac
+if [ -n "$openlogi_arch" ]; then
+    openlogi_release=$(curl -fsSL https://api.github.com/repos/AprilNEA/OpenLogi/releases/latest)
+    if ! openlogi_rpm=$(printf '%s\n' "$openlogi_release" | jq -er --arg arch "$openlogi_arch" '
+        .tag_name as $tag
+        | .assets[]
+        | select(.name == "openlogi-\($tag)-linux-\($arch).rpm")
+        | .browser_download_url
+    '); then
+        echo "No OpenLogi RPM found for $openlogi_arch in the latest GitHub release" >&2
+        exit 1
+    fi
+    sudo dnf install -y "$openlogi_rpm"
+else
+    echo "Skipping OpenLogi: no upstream RPM for $(uname -m)"
+fi
 
 # install HEIF/HEIC libs to see iPhone photos
 sudo dnf install -y heif-pixbuf-loader libheif-tools libheif-freeworld
